@@ -1,0 +1,41 @@
+price,area,landType,location,latitude,longitude,dist_to_hospital_km,dist_to_school_km,dist_to_park_km,dist_to_mall_km,price_per_sqft
+10000000.0,27224.0,Farm / Agriculture land for sale,"Karjat, Thane, Thane Outskirts",18.9581934,72.8320729,1.25,0.35,0.0,0.0,367.32295033793713
+160000000.0,4413.0,Commercial plot / Land for sale,"Bhandup West, Mumbai, Central Mumbai",19.1623701,72.9376316,0.34,0.46,0.0,0.0,36256.51484251076
+7876000.000000001,374.0,Commercial plot / Land for sale,"Kalbadevi, Mumbai, Mumbai South",18.9487379,72.8288826,0.31,0.29,0.0,0.0,21058.82352941177
+120000000.0,9256.0,Industrial land / Plot for sale,"Charkop Industrial Estate, Kandivali West, Western Mumbai",19.2080811,72.8264378,0.58,0.47,0.31,0.22,12964.563526361278
+1650000000.0,304920.0,Commercial plot / Land for sale,"New Mhada Colony, Chandivali, Central Mumbai",19.1234772,72.8950294,1.12,0.28,0.3,0.31,5411.255411255412
+1925000000.0,55000.0,Commercial plot / Land for sale,Prabhadevi Chs,19.0113952,72.8252376,0.32,0.61,0.09,0.18,35000.0
+2000000000.0,55972.0,Commercial plot / Land for sale,On Request,18.9581934,72.8320729,1.25,0.35,0.0,0.0,35732.151790180804
+1350000000.0,26371.0,Commercial plot / Land for sale,On Request,18.9581934,72.8320729,1.25,0.35,0.0,0.0,51192.597929543816
+310000000.0,5454.0,Commercial plot / Land for sale,Ramkrishna Nagar Apartment,19.0706175,72.83899319999999,0.32,0.61,0.16,0.06,56839.01723505684
+5000000000.0,100000.0,Commercial plot / Land for sale,"MMRDA Area, Santacruz East, Western Mumbai",19.0728446,72.870243,0.71,0.57,0.07,0.07,50000.0
+230000000.0,66429.0,Commercial plot / Land for sale,RESORT,18.9581934,72.8320729,1.25,0.35,0.0,0.0,3462.3432536994387
+150500000.0,6501.0,Commercial plot / Land for sale,"MIDC Chakala Industrial Area, Andheri East, Western Mumbai",19.1204828,72.8693634,0.79,0.82,0.18,0.08,23150.28457160437
+220000000.0,5029.0,Commercial plot / Land for sale,"Trombay, Mumbai, Central Mumbai",18.9690247,72.8205292,0.46,0.7,0.0,0.07,43746.27162457745
+200000000.0,6458.0,Commercial plot / Land for sale,"Santacruz West, Mumbai, Western Mumbai",19.0759837,72.8776559,0.67,0.6,0.0,0.28,30969.34035305048
+12000000.0,1200.0,Commercial plot / Land for sale,"Damu Nagar, Kandivali East, Western Mumbai",19.2024682,72.8803475,0.3,0.1,0.44,0.1,10000.0
+102500000.0,2550.0,Commercial plot / Land for sale,"Marol, Mumbai, Western Mumbai",19.1170618,72.88012239999999,0.2,1.38,0.16,0.24,40196.07843137255
+600000000.0,17760.0,Commercial plot / Land for sale,"MIDC Chakala Industrial Area, Andheri East, Western Mumbai",19.1204828,72.8693634,0.79,0.82,0.18,0.08,33783.78378378379
+15000000.0,1000.0,Commercial plot / Land for sale,"Kalina, Santacruz East, Western Mumbai",19.076277,72.8653997,0.18,1.1,0.0,0.14,15000.0
+300000.0,1000.0,Commercial plot / Land for sale,"Andheri East, Mumbai, Western Mumbai",19.0759837,72.8776559,0.67,0.6,0.0,0.28,300.0
+2500000000.0,217800.0,Commercial plot / Land for sale,"Borivali East, Mumbai, Western Mumbai",19.2297814,72.86085589999999,0.67,0.62,0.31,0.0,11478.42056932966
+200000000.0,43055.0,Industrial land / Plot for sale,"MIDC Chakala Industrial Area, Andheri East, Western Mumbai",19.1204828,72.8693634,0.79,0.82,0.18,0.08,4645.221228661015
+100000000.0,3000.0,Commercial plot / Land for sale,"Mulund Colony, Mulund West, Central Mumbai",19.168869,72.9349833,0.42,0.73,0.16,0.43,33333.333333333336
+1500000.0,520.0,Commercial plot / Land for sale,"Malad West, Mumbai, Western Mumbai",19.1889541,72.835543,0.39,0.57,0.68,0.1,2884.6153846153848
+110000000.0,1808.0,Commercial plot / Land for sale,"Kalbadevi, Mumbai, Mumbai South",18.9487379,72.8288826,0.31,0.29,0.0,0.0,60840.70796460177
+5000000000.0,435600.0,Commercial plot / Land for sale,Elephanta CHS,19.0982514,72.8472092,0.18,0.49,0.19,0.03,11478.42056932966
+470000000.0,30000.0,Commercial plot / Land for sale,"Borivali East, Mumbai, Western Mumbai",19.2297814,72.86085589999999,0.67,0.62,0.31,0.0,15666.666666666666
+200000000.0,26005.0,Industrial land / Plot for sale,"Wagle Estate, Thane West, Western Mumbai",19.1985,72.951,0.62,0.58,0.14,0.11,7690.674101134396
+150000000.0,44132.0,Industrial land / Plot for sale,"Taloja, Navi Mumbai, Mumbai Outskirts",19.0615,73.1161,0.62,0.58,0.14,0.11,3400.072548734597
+55000000.0,20000.0,Industrial land / Plot for sale,"Padgha, Thane, Thane Outskirts",19.2224,73.0483,0.62,0.58,0.14,0.11,2750.0
+12000000.0,43559.0,Farm / Agriculture land for sale,"Badlapur, Thane, Thane Outskirts",19.1668,73.2368,0.62,0.58,0.14,0.11,275.4882351604994
+640000000.0,696960.0,Farm / Agriculture land for sale,"Murbad, Thane, Thane Outskirts",19.25,73.4,0.62,0.58,0.14,0.11,918.2736458333334
+2500000000.0,11000.0,Commercial plot / Land for sale,"Colaba, Mumbai, Mumbai South",18.9151,72.826,0.62,0.58,0.14,0.11,227272.7272727273
+25000000000.0,5793480.0,Commercial plot / Land for sale,"Santacruz West, Mumbai, Western Mumbai",19.0849,72.835,0.62,0.58,0.14,0.11,4316.03404289336
+320000000.0,2050.0,Farm / Agriculture land for sale,"Malad East, Mumbai, Western Mumbai",19.1809,72.8575,0.62,0.58,0.14,0.11,156097.56097560973
+900000000.0,1089000.0,Farm / Agriculture land for sale,"Vasai, Mumbai, Western Mumbai",19.3919,72.8397,0.62,0.58,0.14,0.11,826.4462809917356
+7500000.0,952200.0,Industrial land / Plot for sale,"Kaman, Mira Road, Western Mumbai",19.1879,72.8366,0.62,0.58,0.14,0.11,7.879856324933626
+119000000.0,185100.0,Industrial land / Plot for sale,"Vasai East, Mumbai, Western Mumbai",19.3933,72.8624,0.62,0.58,0.14,0.11,642.8962725575365
+123000000.0,41000.0,Industrial land / Plot for sale,"Mazgaon, Mumbai, Mumbai South",18.9681,72.84,0.62,0.58,0.14,0.11,3000.0
+150000000.0,29400.0,Industrial land / Plot for sale,"Bhiwandi, Mumbai, Mumbai Outskirts",19.3002,73.0588,0.62,0.58,0.14,0.11,5102.040816326531
+4500000.0,676.0,Industrial land / Plot for sale,"Virar East, Mumbai, Western Mumbai",19.4677,72.888,0.62,0.58,0.14,0.11,6656.804733727811
