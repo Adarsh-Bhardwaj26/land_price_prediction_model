@@ -3,941 +3,1209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mumbai Land Price Prediction - Enhanced</title>
+    <title>Mumbai Land Price Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #0c0c0e;
+            --surface: #131316;
+            --surface2: #1a1a1f;
+            --surface3: #222228;
+            --border: rgba(255,255,255,0.07);
+            --border-hover: rgba(255,255,255,0.14);
+            --gold: #c9a84c;
+            --gold-dim: rgba(201,168,76,0.12);
+            --gold-bright: #e8c96b;
+            --text: #f0eee8;
+            --text-muted: #7a7970;
+            --text-sub: #a8a59d;
+            --green: #3ecf8e;
+            --green-dim: rgba(62,207,142,0.1);
+            --red: #e55353;
+            --red-dim: rgba(229,83,83,0.1);
+            --amber: #f59e0b;
+            --amber-dim: rgba(245,158,11,0.1);
+            --radius: 10px;
+            --radius-lg: 16px;
         }
-        
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
+            overflow-x: hidden;
         }
-        
-        .container {
-            max-width: 1400px;
+
+        /* Subtle grid texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201,168,76,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 32px 60px;
         }
-        
+
+        /* ─── HEADER ─── */
         .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 40px 0 36px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 36px;
+            gap: 24px;
+            flex-wrap: wrap;
         }
-        
-        .header h1 {
-            font-size: 2.5em;
+
+        .header-left {}
+
+        .header-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            color: var(--gold);
+            text-transform: uppercase;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        
-        .header p {
-            font-size: 1.2em;
-            opacity: 0.9;
+
+        .header-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
         }
-        
-        .main-content {
+
+        .header-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .header-title span {
+            color: var(--gold);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            color: var(--text-sub);
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.04em;
+            background: var(--surface);
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .pill-dot.active { background: var(--green); box-shadow: 0 0 6px var(--green); }
+        .pill-dot.warn { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+        .pill-dot.error { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
+        /* ─── STATUS BAR ─── */
+        #statusBar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 18px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 28px;
+            transition: all 0.3s ease;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.02em;
+        }
+
+        #statusBar.status-success { border-color: rgba(62,207,142,0.3); background: var(--green-dim); color: var(--green); }
+        #statusBar.status-warning { border-color: rgba(245,158,11,0.3); background: var(--amber-dim); color: var(--amber); }
+        #statusBar.status-error   { border-color: rgba(229,83,83,0.3); background: var(--red-dim); color: var(--red); }
+
+        .status-icon {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .status-success .status-icon { background: var(--green); box-shadow: 0 0 6px var(--green); }
+        .status-warning .status-icon { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+        .status-error   .status-icon { background: var(--red);   box-shadow: 0 0 6px var(--red); }
+
+        /* ─── MAIN GRID ─── */
+        .main-grid {
             display: grid;
-            grid-template-columns: 1fr 400px;
-            gap: 30px;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
             align-items: start;
         }
-        
-        .map-section {
-            background: white;
-            border-radius: 15px;
+
+        /* ─── MAP PANEL ─── */
+        .map-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
-        
-        .map-header {
-            background: linear-gradient(90deg, #4CAF50, #45a049);
-            color: white;
-            padding: 20px;
-            text-align: center;
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
         }
-        
-        .map-header h2 {
-            margin: 0;
-            font-size: 1.5em;
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--text);
         }
-        
-        .map-instructions {
-            background: #f8f9fa;
-            padding: 15px;
-            border-bottom: 1px solid #dee2e6;
+
+        .panel-title-icon {
+            width: 28px; height: 28px;
+            border-radius: 7px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(201,168,76,0.25);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px;
         }
-        
-        .map-instructions p {
-            margin: 0;
-            color: #666;
-            text-align: center;
+
+        .panel-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: 'DM Mono', monospace;
         }
-        
+
         #map {
             width: 100%;
-            height: 500px;
-            position: relative;
+            height: 520px;
         }
-        
-        .controls-section {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            position: sticky;
-            top: 20px;
-        }
-        
-        .controls-header {
-            text-align: center;
-            margin-bottom: 25px;
-            color: #333;
-        }
-        
-        .controls-header h2 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 500;
-        }
-        
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s ease;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        
-        .coordinates-group {
+
+        .coord-strip {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            border-top: 1px solid var(--border);
         }
-        
-        .predict-button {
+
+        .coord-cell {
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .coord-cell:first-child { border-right: 1px solid var(--border); }
+
+        .coord-label {
+            font-size: 10px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .coord-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 0.04em;
+        }
+
+        /* ─── CONTROLS PANEL ─── */
+        .controls-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: sticky;
+            top: 24px;
+        }
+
+        .controls-body {
+            padding: 22px;
+        }
+
+        /* ─── FORM ELEMENTS ─── */
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 11px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            transition: border-color 0.2s, background 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            outline: none;
+            border-color: rgba(201,168,76,0.5);
+            background: var(--surface3);
+        }
+
+        .field input[readonly] {
+            color: var(--gold);
+        }
+
+        .field input::placeholder { color: var(--text-muted); }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap::after {
+            content: '▾';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .field select option { background: #1a1a1f; color: var(--text); }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ─── PREDICT BUTTON ─── */
+        .btn-predict {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold);
+            color: #0c0c0e;
             border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: 600;
+            border-radius: var(--radius);
+            font-family: 'Syne', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            margin-top: 20px;
+            transition: background 0.2s, transform 0.15s, opacity 0.2s;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        
-        .predict-button:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+
+        .btn-predict:hover:not(:disabled) {
+            background: var(--gold-bright);
+            transform: translateY(-1px);
         }
-        
-        .predict-button:disabled {
-            opacity: 0.7;
+
+        .btn-predict:active:not(:disabled) { transform: scale(0.99); }
+
+        .btn-predict:disabled {
+            opacity: 0.5;
             cursor: not-allowed;
             transform: none;
         }
-        
-        .status-indicator {
-            text-align: center;
-            padding: 10px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            font-size: 14px;
-        }
-        
-        .status-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .status-warning {
-            background: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeaa7;
-        }
-        
-        .status-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .results-section {
-            grid-column: 1 / -1;
-            margin-top: 30px;
-        }
-        
-        /* Enhanced amenities and prediction styles from the JavaScript file */
-        .amenities-summary, .feature-importance {
-            margin: 20px 0;
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+        /* ─── ADVANCED SECTION ─── */
+        .advanced-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            background: none;
+            border: none;
+            border-top: 1px solid var(--border);
+            padding: 16px 22px;
+            color: var(--text-muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: color 0.2s;
+            text-align: left;
         }
 
-        .amenities-card h3, .importance-card h3 {
-            margin: 0 0 15px 0;
-            color: #333;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 10px;
+        .advanced-toggle:hover { color: var(--text-sub); }
+
+        .advanced-toggle .toggle-arrow {
+            margin-left: auto;
+            transition: transform 0.25s;
+        }
+
+        .advanced-toggle.open .toggle-arrow { transform: rotate(180deg); }
+
+        .advanced-body {
+            display: none;
+            padding: 0 22px 22px;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .advanced-body.open { display: flex; }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-sub);
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface3);
+            border-color: var(--border-hover);
+            color: var(--text);
+        }
+
+        .btn-secondary .btn-icon {
+            width: 22px; height: 22px;
+            border-radius: 5px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon-green { background: var(--green-dim); }
+        .btn-icon-blue  { background: rgba(99,130,255,0.12); }
+        .btn-icon-amber { background: var(--amber-dim); }
+
+        /* ─── RESULTS SECTION ─── */
+        .results-section {
+            grid-column: 1 / -1;
+            margin-top: 8px;
+        }
+
+        /* ─── PRICE RESULT ─── */
+        .prediction-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .prediction-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .prediction-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .prediction-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            divide-color: var(--border);
+        }
+
+        .price-metric {
+            padding: 28px 28px;
+            border-right: 1px solid var(--border);
+        }
+
+        .price-metric:last-child { border-right: none; }
+
+        .metric-label {
+            font-size: 11px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .metric-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .metric-value.large { font-size: 28px; }
+
+        .metric-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ─── AMENITIES ─── */
+        .amenities-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 24px;
         }
 
         .amenities-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border);
         }
 
         .amenity-item {
+            background: var(--surface);
+            padding: 18px 20px;
             display: flex;
             align-items: center;
-            padding: 10px;
-            background: #f8f9fa;
-            border-radius: 6px;
-            transition: transform 0.2s;
+            gap: 14px;
+            transition: background 0.2s;
         }
 
-        .amenity-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        .amenity-item:hover { background: var(--surface2); }
+
+        .amenity-icon-wrap {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            background: var(--surface3);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
         }
 
-        .amenity-icon {
-            font-size: 24px;
-            margin-right: 10px;
-        }
-
-        .amenity-info {
-            flex: 1;
-        }
+        .amenity-info {}
 
         .amenity-name {
+            font-size: 13px;
             font-weight: 500;
-            color: #333;
+            color: var(--text);
+            margin-bottom: 2px;
         }
 
         .amenity-distance {
-            font-size: 0.9em;
-            color: #666;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: var(--gold);
         }
 
-        .importance-list {
-            margin-top: 15px;
+        /* ─── FEATURE IMPORTANCE ─── */
+        .importance-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .importance-body {
+            padding: 24px;
         }
 
         .importance-item {
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .importance-item:last-child { margin-bottom: 0; }
+
+        .factor-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 7px;
         }
 
         .factor-name {
-            font-weight: 500;
-            margin-bottom: 4px;
-            color: #333;
+            font-size: 13px;
+            color: var(--text-sub);
         }
 
-        .importance-bar {
-            position: relative;
-            background: #e9ecef;
-            height: 24px;
-            border-radius: 12px;
+        .factor-pct {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .bar-track {
+            height: 3px;
+            background: var(--surface3);
+            border-radius: 2px;
             overflow: hidden;
         }
 
         .bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #007bff, #0056b3);
-            transition: width 0.8s ease;
-            border-radius: 12px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+            border-radius: 2px;
+            transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .percentage {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 0.8em;
-            font-weight: 500;
-            color: #333;
-        }
-
-        .prediction-result {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-
-        .prediction-result h3 {
-            margin: 0 0 15px 0;
-        }
-
-        .price-details {
-            margin-top: 15px;
-        }
-
-        .price-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .price-item .value {
-            font-size: 1.2em;
-            font-weight: bold;
-        }
-        
+        /* ─── FOOTER ─── */
         .footer {
-            text-align: center;
-            color: white;
-            margin-top: 50px;
-            padding: 20px;
-            opacity: 0.8;
+            padding: 32px 0 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
         }
-        
-        @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .controls-section {
-                position: static;
-            }
-            
-            .amenities-grid {
-                grid-template-columns: 1fr;
+
+        .footer-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        /* ─── LOADING SPINNER ─── */
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .spinner {
+            width: 14px; height: 14px;
+            border: 2px solid rgba(12,12,14,0.3);
+            border-top-color: #0c0c0e;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        /* ─── ERROR MESSAGE ─── */
+        #errorMessage {
+            padding: 16px 20px;
+            background: var(--red-dim);
+            border: 1px solid rgba(229,83,83,0.3);
+            border-radius: var(--radius);
+            color: var(--red);
+            font-size: 13px;
+            font-family: 'DM Mono', monospace;
+            margin-bottom: 24px;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .controls-panel { position: static; }
+            .prediction-body { grid-template-columns: 1fr 1fr; }
+            .prediction-body .price-metric:nth-child(2) { border-right: none; }
+            .prediction-body .price-metric:last-child { 
+                grid-column: 1/-1; 
+                border-top: 1px solid var(--border); 
             }
         }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            
-            .header h1 {
-                font-size: 2em;
-            }
-            
-            .coordinates-group {
-                grid-template-columns: 1fr;
-            }
-            
-            #map {
-                height: 400px;
-            }
+
+        @media (max-width: 640px) {
+            .page { padding: 0 16px 40px; }
+            .header-title { font-size: 26px; }
+            .prediction-body { grid-template-columns: 1fr; }
+            .prediction-body .price-metric { border-right: none; border-bottom: 1px solid var(--border); }
+            .prediction-body .price-metric:last-child { border-bottom: none; }
+            .amenities-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🏢 Mumbai Land Price Predictor</h1>
-            <p>Click on the map to automatically calculate nearby amenities and predict land prices</p>
+<div class="page">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+        <div class="header-left">
+            <div class="header-eyebrow">Mumbai · Real Estate Intelligence</div>
+            <h1 class="header-title">Land Price <span>Predictor</span></h1>
         </div>
-        
-        <div class="main-content">
-            <div class="map-section">
-                <div class="map-header">
-                    <h2>📍 Interactive Map</h2>
-                </div>
-                <div class="map-instructions">
-                    <p>Click anywhere on the map to select a location and automatically calculate nearby amenities</p>
-                </div>
-                <div id="map"></div>
+        <div class="header-right">
+            <div class="pill">
+                <span class="pill-dot warn" id="headerDot"></span>
+                <span id="headerPillText">Initializing</span>
             </div>
-            
-            <div class="controls-section">
-                <div class="controls-header">
-                    <h2>🎛️ Prediction Controls</h2>
-                    <p>Configure your land details below</p>
-                </div>
-                
-                <div id="statusIndicator" class="status-indicator status-warning">
-                    Ready to analyze location - Click on the map to start
-                </div>
-                
-                <div class="form-group coordinates-group">
-                    <div>
-                        <label for="latitude">Latitude</label>
-                        <input type="number" id="latitude" step="0.000001" placeholder="19.0760" readonly>
-                    </div>
-                    <div>
-                        <label for="longitude">Longitude</label>
-                        <input type="number" id="longitude" step="0.000001" placeholder="72.8777" readonly>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="area">Area (sq ft)</label>
-                    <input type="number" id="area" value="5000" min="100" max="100000" step="100">
-                </div>
-                
-                <div class="form-group">
-                    <label for="landType">Land Type</label>
-                    <select id="landType">
-                        <option value="Commercial">Commercial Land</option>
-                        <option value="Residential">Residential Land</option>
-                    </select>
-                </div>
-                
-                <button id="predictButton" class="predict-button">
-                    🔮 Predict & Map
-                </button>
-                
-                <div class="form-group" style="margin-top: 25px;">
-                    <details style="cursor: pointer;">
-                        <summary style="font-weight: 500; color: #667eea; padding: 10px 0;">
-                            🛠️ Advanced Options
-                        </summary>
-                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
-                            <button onclick="trainModel()" class="predict-button" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); margin-bottom: 10px;">
-                                🤖 Train Model
-                            </button>
-                            <button onclick="checkModelStatus()" class="predict-button" style="background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%); margin-bottom: 10px;">
-                                📊 Model Status
-                            </button>
-                            <button onclick="testAmenitiesOnly()" class="predict-button" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);">
-                                🧪 Test Amenities Only
-                            </button>
-                        </div>
-                    </details>
-                </div>
-            </div>
+            <div class="pill">ML · Google Maps</div>
         </div>
-        
-        <div class="results-section">
-            <div id="priceResult"></div>
-            <div id="errorMessage" style="display: none;"></div>
-        </div>
-        
-        <div class="footer">
-            <p>© 2024 Mumbai Land Price Predictor | Powered by Machine Learning & Google Maps API</p>
-            <small>This tool provides estimates based on location and amenities data. Actual prices may vary.</small>
-        </div>
+    </header>
+
+    <!-- ── STATUS BAR ── -->
+    <div id="statusIndicator" class="status-indicator status-warning" id="statusBar">
+        <span class="status-icon"></span>
+        <span id="statusText">Ready to analyze — click on the map to select a location</span>
     </div>
 
-    <!-- Google Maps API -->
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCLbhzlGoJfqCoGx2MchE_d9gnMJ3g_zIw&callback=initMap&libraries=places"></script>
-    
-    <!-- Enhanced functionality script -->
-    <script>
-        let mapInstance;
-        let isModelReady = false;
-        let isApiKeyConfigured = false;
+    <!-- ── MAIN GRID ── -->
+    <div class="main-grid">
 
-        // Initialize the map and enhanced functionality
-        function initMap() {
-            try {
-                // Initialize the enhanced map class
-                mapInstance = new LandPriceMapEnhanced('map', 'AIzaSyCLbhzlGoJfqCoGx2MchE_d9gnMJ3g_zIw');
-                updateStatus('Ready to analyze location - Click on the map to start', 'warning');
-                checkInitialConfig();
-            } catch (error) {
-                console.error('Error initializing map:', error);
-                updateStatus('Map initialization failed - Check API key configuration', 'error');
-            }
-        }
+        <!-- MAP PANEL -->
+        <div class="map-panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <div class="panel-title-icon">📍</div>
+                    Interactive Map
+                </div>
+                <span class="panel-hint">Click to select location</span>
+            </div>
+            <div id="map"></div>
+            <div class="coord-strip">
+                <div class="coord-cell">
+                    <span class="coord-label">Latitude</span>
+                    <span class="coord-value" id="latDisplay">—</span>
+                    <input type="number" id="latitude" step="0.000001" placeholder="19.0760" readonly style="display:none">
+                </div>
+                <div class="coord-cell">
+                    <span class="coord-label">Longitude</span>
+                    <span class="coord-value" id="lngDisplay">—</span>
+                    <input type="number" id="longitude" step="0.000001" placeholder="72.8777" readonly style="display:none">
+                </div>
+            </div>
+        </div>
 
-        // Enhanced Map Class (integrated directly)
-        class LandPriceMapEnhanced {
-            constructor(mapElementId, apiKey) {
-                this.map = null;
-                this.markers = [];
-                this.apiKey = apiKey;
-                this.currentPrediction = null;
-                this.initializeMap(mapElementId);
-                this.setupEventListeners();
-            }
+        <!-- CONTROLS PANEL -->
+        <div class="controls-panel">
+            <div class="panel-header" style="padding: 18px 22px;">
+                <div class="panel-title">
+                    <div class="panel-title-icon">⚙️</div>
+                    Parameters
+                </div>
+            </div>
+            <div class="controls-body">
 
-            initializeMap(elementId) {
-                const mumbaiCenter = { lat: 19.0760, lng: 72.8777 };
-                
-                this.map = new google.maps.Map(document.getElementById(elementId), {
-                    zoom: 11,
-                    center: mumbaiCenter,
-                    mapTypeId: 'roadmap',
-                    styles: [
-                        {
-                            featureType: 'water',
-                            stylers: [{ color: '#4285f4' }]
-                        },
-                        {
-                            featureType: 'landscape',
-                            stylers: [{ color: '#f5f5f5' }]
-                        }
-                    ]
-                });
+                <div class="field">
+                    <label class="field-label" for="area">Plot Area</label>
+                    <input type="number" id="area" value="5000" min="100" max="100000" step="100" placeholder="5000 sq ft">
+                </div>
 
-                this.map.addListener('click', (event) => {
-                    this.handleMapClick(event.latLng);
-                });
-            }
-
-            setupEventListeners() {
-                const predictButton = document.getElementById('predictButton');
-                if (predictButton) {
-                    predictButton.addEventListener('click', () => {
-                        this.predictWithCurrentData();
-                    });
-                }
-
-                const formInputs = ['area', 'landType'];
-                formInputs.forEach(inputId => {
-                    const element = document.getElementById(inputId);
-                    if (element) {
-                        element.addEventListener('change', () => {
-                            if (this.currentPrediction && this.currentPrediction.coordinates) {
-                                this.handleMapClick(this.currentPrediction.coordinates);
-                            }
-                        });
-                    }
-                });
-            }
-
-            async handleMapClick(latLng) {
-                try {
-                    this.showLoadingState();
-                    this.clearMarkers();
-                    
-                    const marker = new google.maps.Marker({
-                        position: latLng,
-                        map: this.map,
-                        title: 'Selected Location',
-                        animation: google.maps.Animation.DROP,
-                        icon: {
-                            url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-                                    <circle cx="16" cy="16" r="12" fill="#667eea" stroke="white" stroke-width="2"/>
-                                    <text x="16" y="20" text-anchor="middle" fill="white" font-size="14" font-weight="bold">📍</text>
-                                </svg>
-                            `),
-                            scaledSize: new google.maps.Size(32, 32)
-                        }
-                    });
-                    this.markers.push(marker);
-
-                    this.updateCoordinateInputs(latLng.lat(), latLng.lng());
-                    await this.calculateAmenitiesAndPredict(latLng.lat(), latLng.lng());
-
-                } catch (error) {
-                    console.error('Error handling map click:', error);
-                    updateStatus('Error processing location. Please try again.', 'error');
-                }
-            }
-
-            updateCoordinateInputs(lat, lng) {
-                const latInput = document.getElementById('latitude');
-                const lngInput = document.getElementById('longitude');
-                
-                if (latInput) latInput.value = lat.toFixed(6);
-                if (lngInput) lngInput.value = lng.toFixed(6);
-            }
-
-            async calculateAmenitiesAndPredict(latitude, longitude) {
-                try {
-                    const formData = this.getFormData();
-                    
-                    const requestData = {
-                        latitude: latitude,
-                        longitude: longitude,
-                        area: parseFloat(formData.area) || 5000,
-                        land_type: formData.landType || 'Commercial'
-                    };
-
-                    updateStatus('Calculating nearby amenities and predicting price...', 'warning');
-
-                    const response = await fetch('/predict_with_amenities', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(requestData)
-                    });
-
-                    if (!response.ok) {
-                        const errorData = await response.json();
-                        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
-                    }
-
-                    const result = await response.json();
-                    
-                    this.currentPrediction = result;
-                    this.updateResultsDisplay(result);
-                    this.updateAmenitiesDisplay(result.amenity_distances);
-                    this.updateFeatureImportanceDisplay(result.feature_importance);
-                    
-                    updateStatus('Prediction completed successfully!', 'success');
-                    this.hideLoadingState();
-
-                } catch (error) {
-                    console.error('Error calculating amenities:', error);
-                    this.hideLoadingState();
-                    updateStatus(`Error: ${error.message}`, 'error');
-                }
-            }
-
-            getFormData() {
-                return {
-                    area: document.getElementById('area')?.value || '5000',
-                    landType: document.getElementById('landType')?.value || 'Commercial'
-                };
-            }
-
-            updateResultsDisplay(result) {
-                const priceDisplay = document.getElementById('priceResult');
-                if (priceDisplay) {
-                    if (result.predicted_price_per_sqft) {
-                        const pricePerSqft = Math.round(result.predicted_price_per_sqft).toLocaleString('en-IN');
-                        const totalPrice = result.total_predicted_price ? 
-                            Math.round(result.total_predicted_price).toLocaleString('en-IN') : 'N/A';
-                        
-                        priceDisplay.innerHTML = `
-                            <div class="prediction-result">
-                                <h3>💰 Price Prediction</h3>
-                                <div class="price-details">
-                                    <div class="price-item">
-                                        <span class="label">Price per sq ft:</span>
-                                        <span class="value">₹${pricePerSqft}</span>
-                                    </div>
-                                    <div class="price-item">
-                                        <span class="label">Total Estimated Price:</span>
-                                        <span class="value">₹${totalPrice}</span>
-                                    </div>
-                                    <div class="location-info" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
-                                        <small>📍 ${result.area_info?.sublocality || 'Unknown Area'}, ${result.area_info?.locality || 'Mumbai'}</small>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    } else {
-                        priceDisplay.innerHTML = `
-                            <div class="prediction-result">
-                                <h3>⚠️ Prediction Unavailable</h3>
-                                <p>Unable to predict price. The prediction model may need training with historical data.</p>
-                                <small>Try using the "Train Model" button in advanced options.</small>
-                            </div>
-                        `;
-                    }
-                }
-            }
-
-            updateAmenitiesDisplay(amenities) {
-                this.createAmenitiesSummary(amenities);
-            }
-
-            createAmenitiesSummary(amenities) {
-                let summaryContainer = document.getElementById('amenitiesSummary');
-                
-                if (!summaryContainer) {
-                    summaryContainer = document.createElement('div');
-                    summaryContainer.id = 'amenitiesSummary';
-                    summaryContainer.className = 'amenities-summary';
-                    
-                    const resultsSection = document.querySelector('.results-section');
-                    if (resultsSection) {
-                        resultsSection.appendChild(summaryContainer);
-                    }
-                }
-
-                const amenityNames = {
-                    'distance_to_hospital': 'Hospital',
-                    'distance_to_school': 'School', 
-                    'distance_to_park': 'Park',
-                    'distance_to_shopping_mall': 'Shopping Mall',
-                    'distance_to_metro_station': 'Metro Station',
-                    'distance_to_bus_stop': 'Bus Stop',
-                    'distance_to_restaurant': 'Restaurant',
-                    'distance_to_bank': 'Bank',
-                    'distance_to_atm': 'ATM',
-                    'distance_to_pharmacy': 'Pharmacy'
-                };
-
-                let summaryHTML = `
-                    <div class="amenities-card">
-                        <h3>📍 Nearby Amenities Analysis</h3>
-                        <div class="amenities-grid">
-                `;
-
-                Object.keys(amenities).forEach(key => {
-                    const name = amenityNames[key] || key.replace('distance_to_', '').replace('_', ' ');
-                    const distance = amenities[key];
-                    const icon = this.getAmenityIcon(key);
-                    
-                    summaryHTML += `
-                        <div class="amenity-item">
-                            <span class="amenity-icon">${icon}</span>
-                            <div class="amenity-info">
-                                <div class="amenity-name">${name}</div>
-                                <div class="amenity-distance">${distance} km away</div>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                summaryHTML += `
-                        </div>
-                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; text-align: center;">
-                            <small style="color: #666;">🤖 Distances calculated automatically using Google Maps API</small>
-                        </div>
+                <div class="field">
+                    <label class="field-label" for="landType">Land Classification</label>
+                    <div class="select-wrap">
+                        <select id="landType">
+                            <option value="Commercial">Commercial</option>
+                            <option value="Residential">Residential</option>
+                        </select>
                     </div>
-                `;
+                </div>
 
-                summaryContainer.innerHTML = summaryHTML;
-            }
+                <button id="predictButton" class="btn-predict">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 1L13 7L7 13M1 7H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Run Prediction
+                </button>
 
-            getAmenityIcon(amenityKey) {
-                const icons = {
-                    'distance_to_hospital': '🏥',
-                    'distance_to_school': '🏫', 
-                    'distance_to_park': '🌳',
-                    'distance_to_shopping_mall': '🛍️',
-                    'distance_to_metro_station': '🚇',
-                    'distance_to_bus_stop': '🚌',
-                    'distance_to_restaurant': '🍽️',
-                    'distance_to_bank': '🏦',
-                    'distance_to_atm': '🏧',
-                    'distance_to_pharmacy': '💊'
-                };
-                
-                return icons[amenityKey] || '📍';
-            }
+            </div>
 
-            updateFeatureImportanceDisplay(featureImportance) {
-                let importanceContainer = document.getElementById('featureImportance');
-                
-                if (!importanceContainer) {
-                    importanceContainer = document.createElement('div');
-                    importanceContainer.id = 'featureImportance';
-                    importanceContainer.className = 'feature-importance';
-                    
-                    const amenitiesContainer = document.getElementById('amenitiesSummary');
-                    if (amenitiesContainer && amenitiesContainer.parentNode) {
-                        amenitiesContainer.parentNode.insertBefore(importanceContainer, amenitiesContainer.nextSibling);
-                    }
-                }
+            <!-- Advanced -->
+            <button class="advanced-toggle" id="advToggle">
+                Advanced Options
+                <span class="toggle-arrow">▾</span>
+            </button>
+            <div class="advanced-body" id="advBody">
+                <button onclick="trainModel()" class="btn-secondary">
+                    <span class="btn-icon btn-icon-green">⚡</span>
+                    Train Model
+                </button>
+                <button onclick="checkModelStatus()" class="btn-secondary">
+                    <span class="btn-icon btn-icon-blue">📊</span>
+                    Model Status
+                </button>
+                <button onclick="testAmenitiesOnly()" class="btn-secondary">
+                    <span class="btn-icon btn-icon-amber">🧪</span>
+                    Test Amenities Only
+                </button>
+            </div>
+        </div>
 
-                if (typeof featureImportance === 'string' && featureImportance.includes('Feature Importance Analysis:')) {
-                    const lines = featureImportance.split('\n').filter(line => line.trim() !== '');
-                    let importanceHTML = `
-                        <div class="importance-card">
-                            <h3>📊 Factor Influence Analysis</h3>
-                            <p style="margin-bottom: 20px; color: #666;">This shows how much each factor influences the land price prediction:</p>
-                            <div class="importance-list">
-                    `;
+    </div><!-- /main-grid -->
 
-                    lines.slice(2).forEach(line => {
-                        const [factor, percentage] = line.split(': ');
-                        if (factor && percentage) {
-                            const percentValue = parseFloat(percentage.replace('%', ''));
-                            importanceHTML += `
-                                <div class="importance-item">
-                                    <div class="factor-name">${factor}</div>
-                                    <div class="importance-bar">
-                                        <div class="bar-fill" style="width: ${percentValue}%"></div>
-                                        <span class="percentage">${percentage}</span>
-                                    </div>
-                                </div>
-                            `;
-                        }
-                    });
+    <!-- ── RESULTS ── -->
+    <div class="results-section">
+        <div id="priceResult"></div>
+        <div id="errorMessage" style="display:none"></div>
+    </div>
 
-                    importanceHTML += `
-                            </div>
-                            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; text-align: center;">
-                                <small style="color: #666;">Higher percentages indicate stronger influence on price prediction</small>
-                            </div>
-                        </div>
-                    `;
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <span class="footer-text">© 2024 Mumbai Land Price Predictor · ML + Google Maps API</span>
+        <span class="footer-text">Estimates only — actual prices may vary</span>
+    </footer>
 
-                    importanceContainer.innerHTML = importanceHTML;
-                }
-            }
+</div><!-- /page -->
 
-            showLoadingState() {
-                const predictButton = document.getElementById('predictButton');
-                if (predictButton) {
-                    predictButton.disabled = true;
-                    predictButton.innerHTML = '⏳ Analyzing Location...';
-                }
-            }
+<!-- Google Maps API -->
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCLbhzlGoJfqCoGx2MchE_d9gnMJ3g_zIw&callback=initMap&libraries=places"></script>
 
-            hideLoadingState() {
-                const predictButton = document.getElementById('predictButton');
-                if (predictButton) {
-                    predictButton.disabled = false;
-                    predictButton.innerHTML = '🔮 Predict & Map';
-                }
-            }
+<script>
+    let mapInstance;
+    let isModelReady = false;
+    let isApiKeyConfigured = false;
 
-            clearMarkers() {
-                this.markers.forEach(marker => marker.setMap(null));
-                this.markers = [];
-            }
+    // Advanced toggle
+    document.getElementById('advToggle').addEventListener('click', function() {
+        this.classList.toggle('open');
+        document.getElementById('advBody').classList.toggle('open');
+    });
 
-            async predictWithCurrentData() {
-                const latInput = document.getElementById('latitude');
-                const lngInput = document.getElementById('longitude');
-                
-                if (latInput && lngInput && latInput.value && lngInput.value) {
-                    await this.calculateAmenitiesAndPredict(
-                        parseFloat(latInput.value),
-                        parseFloat(lngInput.value)
-                    );
-                } else {
-                    updateStatus('Please select a location on the map first by clicking on it.', 'error');
-                }
-            }
+    function initMap() {
+        try {
+            mapInstance = new LandPriceMapEnhanced('map', 'AIzaSyCLbhzlGoJfqCoGx2MchE_d9gnMJ3g_zIw');
+            updateStatus('Ready — click on the map to select a location', 'warning');
+            checkInitialConfig();
+        } catch (error) {
+            updateStatus('Map initialization failed — check API key configuration', 'error');
+        }
+    }
+
+    class LandPriceMapEnhanced {
+        constructor(mapElementId, apiKey) {
+            this.map = null;
+            this.markers = [];
+            this.apiKey = apiKey;
+            this.currentPrediction = null;
+            this.initializeMap(mapElementId);
+            this.setupEventListeners();
         }
 
-        // Utility functions
-        function updateStatus(message, type = 'warning') {
-            const statusElement = document.getElementById('statusIndicator');
-            if (statusElement) {
-                statusElement.textContent = message;
-                statusElement.className = `status-indicator status-${type}`;
-            }
+        initializeMap(elementId) {
+            const mumbaiCenter = { lat: 19.0760, lng: 72.8777 };
+            this.map = new google.maps.Map(document.getElementById(elementId), {
+                zoom: 11,
+                center: mumbaiCenter,
+                mapTypeId: 'roadmap',
+                disableDefaultUI: true,
+                zoomControl: true,
+                zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER },
+                styles: [
+                    { elementType: 'geometry', stylers: [{ color: '#1a1a1f' }] },
+                    { elementType: 'labels.text.stroke', stylers: [{ color: '#1a1a1f' }] },
+                    { elementType: 'labels.text.fill', stylers: [{ color: '#7a7970' }] },
+                    { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#a8a59d' }] },
+                    { featureType: 'poi', elementType: 'labels.text.fill', stylers: [{ color: '#7a7970' }] },
+                    { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1e2420' }] },
+                    { featureType: 'poi.park', elementType: 'labels.text.fill', stylers: [{ color: '#4a6250' }] },
+                    { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a2a32' }] },
+                    { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#1a1a20' }] },
+                    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3a3a44' }] },
+                    { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#1a1a20' }] },
+                    { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#9a9890' }] },
+                    { featureType: 'transit', elementType: 'geometry', stylers: [{ color: '#1e1e26' }] },
+                    { featureType: 'transit.station', elementType: 'labels.text.fill', stylers: [{ color: '#c9a84c' }] },
+                    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0d1117' }] },
+                    { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#4a5568' }] },
+                    { featureType: 'water', elementType: 'labels.text.stroke', stylers: [{ color: '#0d1117' }] }
+                ]
+            });
+
+            this.map.addListener('click', (e) => this.handleMapClick(e.latLng));
         }
 
-        async function checkInitialConfig() {
-            try {
-                const response = await fetch('/health');
-                const health = await response.json();
-                
-                isApiKeyConfigured = health.google_maps_configured;
-                isModelReady = health.model_loaded;
-                
-                if (!isApiKeyConfigured) {
-                    updateStatus('Google Maps API key not configured - Some features may not work', 'error');
-                } else if (!isModelReady) {
-                    updateStatus('Model not trained - Prediction features limited. Use "Train Model" in advanced options.', 'warning');
-                } else {
-                    updateStatus('System ready - Click on map to analyze location', 'success');
-                }
-            } catch (error) {
-                console.error('Error checking configuration:', error);
-                updateStatus('Unable to verify system status', 'error');
-            }
-        }
+        setupEventListeners() {
+            const predictButton = document.getElementById('predictButton');
+            if (predictButton) predictButton.addEventListener('click', () => this.predictWithCurrentData());
 
-        // Advanced functions
-        async function trainModel() {
-            try {
-                updateStatus('Training model... This may take a few moments.', 'warning');
-                
-                const response = await fetch('/train_model', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' }
+            ['area', 'landType'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('change', () => {
+                    if (this.currentPrediction?.coordinates) this.handleMapClick(this.currentPrediction.coordinates);
                 });
-                
-                const result = await response.json();
-                
-                if (response.ok) {
-                    updateStatus('Model trained successfully!', 'success');
-                    isModelReady = true;
-                    
-                    // Show feature importance if available
-                    if (result.feature_importance) {
-                        console.log('Feature Importance:', result.feature_importance);
-                    }
-                } else {
-                    updateStatus(`Training failed: ${result.error}`, 'error');
-                }
+            });
+        }
+
+        async handleMapClick(latLng) {
+            try {
+                this.showLoadingState();
+                this.clearMarkers();
+
+                const svgMarker = {
+                    path: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z',
+                    fillColor: '#c9a84c',
+                    fillOpacity: 1,
+                    strokeColor: '#0c0c0e',
+                    strokeWeight: 1.5,
+                    scale: 1.6,
+                    anchor: new google.maps.Point(12, 22)
+                };
+
+                const marker = new google.maps.Marker({
+                    position: latLng,
+                    map: this.map,
+                    title: 'Selected Location',
+                    animation: google.maps.Animation.DROP,
+                    icon: svgMarker
+                });
+                this.markers.push(marker);
+
+                this.updateCoordinateInputs(latLng.lat(), latLng.lng());
+                await this.calculateAmenitiesAndPredict(latLng.lat(), latLng.lng());
             } catch (error) {
-                console.error('Error training model:', error);
-                updateStatus('Model training failed', 'error');
+                this.hideLoadingState();
+                updateStatus('Error processing location — please try again', 'error');
             }
         }
 
-        async function checkModelStatus() {
-            try {
-                const response = await fetch('/model_info');
-                const info = await response.json();
-                
-                let statusMessage = `Model Status: ${info.status}\n`;
-                statusMessage += `Training Data Available: ${info.training_data_exists ? 'Yes' : 'No'}\n`;
-                statusMessage += `Model File Exists: ${info.model_file_exists ? 'Yes' : 'No'}`;
-                
-                alert(statusMessage);
-                
-                if (info.feature_importance && info.feature_importance !== 'Model not available') {
-                    console.log('Current Feature Importance:', info.feature_importance);
-                }
-            } catch (error) {
-                console.error('Error checking model status:', error);
-                alert('Unable to check model status');
-            }
+        updateCoordinateInputs(lat, lng) {
+            document.getElementById('latitude').value = lat.toFixed(6);
+            document.getElementById('longitude').value = lng.toFixed(6);
+            document.getElementById('latDisplay').textContent = lat.toFixed(6);
+            document.getElementById('lngDisplay').textContent = lng.toFixed(6);
         }
 
-        async function testAmenitiesOnly() {
-            const latInput = document.getElementById('latitude');
-            const lngInput = document.getElementById('longitude');
-            
-            if (!latInput.value || !lngInput.value) {
-                updateStatus('Please select a location on the map first', 'error');
-                return;
-            }
-            
+        async calculateAmenitiesAndPredict(latitude, longitude) {
             try {
-                updateStatus('Testing amenities calculation...', 'warning');
-                
-                const response = await fetch('/test_amenities', {
+                const formData = this.getFormData();
+                const requestData = {
+                    latitude, longitude,
+                    area: parseFloat(formData.area) || 5000,
+                    land_type: formData.landType || 'Commercial'
+                };
+
+                updateStatus('Analyzing location and calculating amenity distances…', 'warning');
+
+                const response = await fetch('/predict_with_amenities', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        latitude: parseFloat(latInput.value),
-                        longitude: parseFloat(lngInput.value)
-                    })
+                    body: JSON.stringify(requestData)
                 });
-                
-                const result = await response.json();
-                
-                if (response.ok) {
-                    updateStatus('Amenities calculation successful!', 'success');
-                    if (mapInstance) {
-                        mapInstance.createAmenitiesSummary(result.amenity_distances);
-                    }
-                } else {
-                    updateStatus(`Amenities test failed: ${result.error}`, 'error');
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.error || `HTTP ${response.status}`);
                 }
+
+                const result = await response.json();
+                this.currentPrediction = result;
+                this.updateResultsDisplay(result);
+                this.updateAmenitiesDisplay(result.amenity_distances);
+                this.updateFeatureImportanceDisplay(result.feature_importance);
+                updateStatus('Prediction complete', 'success');
+                this.hideLoadingState();
+
             } catch (error) {
-                console.error('Error testing amenities:', error);
-                updateStatus('Amenities test failed', 'error');
+                this.hideLoadingState();
+                updateStatus(`Error: ${error.message}`, 'error');
             }
         }
 
-        // Handle Google Maps API load failure
-        window.gm_authFailure = function() {
-            updateStatus('Google Maps API authentication failed - Check API key', 'error');
-        };
-    </script>
+        getFormData() {
+            return {
+                area: document.getElementById('area')?.value || '5000',
+                landType: document.getElementById('landType')?.value || 'Commercial'
+            };
+        }
+
+        updateResultsDisplay(result) {
+            const priceDisplay = document.getElementById('priceResult');
+            if (!priceDisplay) return;
+
+            if (result.predicted_price_per_sqft) {
+                const perSqft = Math.round(result.predicted_price_per_sqft).toLocaleString('en-IN');
+                const total = result.total_predicted_price
+                    ? this.formatCrore(result.total_predicted_price)
+                    : 'N/A';
+                const locality = result.area_info?.sublocality || result.area_info?.locality || 'Mumbai';
+
+                priceDisplay.innerHTML = `
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <span class="prediction-label">Price Estimate</span>
+                        <span class="panel-hint">📍 ${locality}</span>
+                    </div>
+                    <div class="prediction-body">
+                        <div class="price-metric">
+                            <div class="metric-label">Price / sq ft</div>
+                            <div class="metric-value">₹${perSqft}</div>
+                            <div class="metric-sub">Per square foot</div>
+                        </div>
+                        <div class="price-metric">
+                            <div class="metric-label">Total Estimate</div>
+                            <div class="metric-value large">${total}</div>
+                            <div class="metric-sub">Approximate value</div>
+                        </div>
+                        <div class="price-metric">
+                            <div class="metric-label">Land Type</div>
+                            <div class="metric-value large" style="font-size:20px; padding-top:6px;">${document.getElementById('landType').value}</div>
+                            <div class="metric-sub">${(parseFloat(document.getElementById('area').value)||5000).toLocaleString('en-IN')} sq ft</div>
+                        </div>
+                    </div>
+                </div>`;
+            } else {
+                priceDisplay.innerHTML = `
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <span class="prediction-label">Prediction Unavailable</span>
+                    </div>
+                    <div style="padding:28px 28px; color:var(--text-muted); font-size:13px; font-family:'DM Mono',monospace;">
+                        Model may need training. Use "Train Model" in Advanced Options.
+                    </div>
+                </div>`;
+            }
+        }
+
+        formatCrore(amount) {
+            if (amount >= 1e7) return '₹' + (amount / 1e7).toFixed(2) + ' Cr';
+            if (amount >= 1e5) return '₹' + (amount / 1e5).toFixed(2) + ' L';
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        updateAmenitiesDisplay(amenities) {
+            let container = document.getElementById('amenitiesSummary');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'amenitiesSummary';
+                document.querySelector('.results-section').appendChild(container);
+            }
+
+            const names = {
+                distance_to_hospital: ['Hospital','🏥'],
+                distance_to_school: ['School','🏫'],
+                distance_to_park: ['Park','🌳'],
+                distance_to_shopping_mall: ['Shopping Mall','🛍️'],
+                distance_to_metro_station: ['Metro Station','🚇'],
+                distance_to_bus_stop: ['Bus Stop','🚌'],
+                distance_to_restaurant: ['Restaurant','🍽️'],
+                distance_to_bank: ['Bank','🏦'],
+                distance_to_atm: ['ATM','🏧'],
+                distance_to_pharmacy: ['Pharmacy','💊']
+            };
+
+            let items = '';
+            Object.keys(amenities).forEach(key => {
+                const [name, icon] = names[key] || [key.replace('distance_to_','').replace(/_/g,' '), '📍'];
+                items += `
+                <div class="amenity-item">
+                    <div class="amenity-icon-wrap">${icon}</div>
+                    <div class="amenity-info">
+                        <div class="amenity-name">${name}</div>
+                        <div class="amenity-distance">${amenities[key]} km</div>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = `
+            <div class="amenities-card">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <div class="panel-title-icon">🗺️</div>
+                        Nearby Amenities
+                    </div>
+                    <span class="panel-hint">Via Google Maps API</span>
+                </div>
+                <div class="amenities-grid">${items}</div>
+            </div>`;
+        }
+
+        updateFeatureImportanceDisplay(featureImportance) {
+            let container = document.getElementById('featureImportance');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'featureImportance';
+                const amenitiesEl = document.getElementById('amenitiesSummary');
+                if (amenitiesEl) amenitiesEl.after(container);
+            }
+
+            if (typeof featureImportance === 'string' && featureImportance.includes('Feature Importance Analysis:')) {
+                const lines = featureImportance.split('\n').filter(l => l.trim());
+                let rows = '';
+
+                lines.slice(2).forEach(line => {
+                    const [factor, percentage] = line.split(': ');
+                    if (factor && percentage) {
+                        const pct = parseFloat(percentage.replace('%',''));
+                        rows += `
+                        <div class="importance-item">
+                            <div class="factor-row">
+                                <span class="factor-name">${factor}</span>
+                                <span class="factor-pct">${percentage}</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:${pct}%"></div>
+                            </div>
+                        </div>`;
+                    }
+                });
+
+                container.innerHTML = `
+                <div class="importance-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <div class="panel-title-icon">📊</div>
+                            Factor Influence
+                        </div>
+                        <span class="panel-hint">Higher = stronger signal</span>
+                    </div>
+                    <div class="importance-body">${rows}</div>
+                </div>`;
+            }
+        }
+
+        showLoadingState() {
+            const btn = document.getElementById('predictButton');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<div class="spinner"></div> Analyzing…';
+            }
+        }
+
+        hideLoadingState() {
+            const btn = document.getElementById('predictButton');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 7L7 13M1 7H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Run Prediction`;
+            }
+        }
+
+        clearMarkers() {
+            this.markers.forEach(m => m.setMap(null));
+            this.markers = [];
+        }
+
+        async predictWithCurrentData() {
+            const lat = document.getElementById('latitude');
+            const lng = document.getElementById('longitude');
+            if (lat?.value && lng?.value) {
+                await this.calculateAmenitiesAndPredict(parseFloat(lat.value), parseFloat(lng.value));
+            } else {
+                updateStatus('Select a location on the map first', 'error');
+            }
+        }
+    }
+
+    function updateStatus(message, type = 'warning') {
+        const el = document.getElementById('statusIndicator');
+        const dot = document.getElementById('headerDot');
+        const pillText = document.getElementById('headerPillText');
+        if (el) {
+            el.querySelector('#statusText').textContent = message;
+            el.className = `status-indicator status-${type}`;
+        }
+        if (dot) {
+            dot.className = 'pill-dot';
+            if (type === 'success') { dot.classList.add('active'); pillText.textContent = 'Ready'; }
+            else if (type === 'error') { dot.classList.add('error'); pillText.textContent = 'Error'; }
+            else { dot.classList.add('warn'); pillText.textContent = 'Pending'; }
+        }
+    }
+
+    async function checkInitialConfig() {
+        try {
+            const r = await fetch('/health');
+            const h = await r.json();
+            isApiKeyConfigured = h.google_maps_configured;
+            isModelReady = h.model_loaded;
+
+            if (!isApiKeyConfigured) updateStatus('Google Maps API key not configured', 'error');
+            else if (!isModelReady) updateStatus('Model not trained — use Train Model in Advanced Options', 'warning');
+            else updateStatus('System ready — click on map to analyze location', 'success');
+        } catch {
+            updateStatus('Unable to verify system status', 'warning');
+        }
+    }
+
+    async function trainModel() {
+        try {
+            updateStatus('Training model… this may take a moment', 'warning');
+            const r = await fetch('/train_model', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+            const result = await r.json();
+            if (r.ok) { updateStatus('Model trained successfully', 'success'); isModelReady = true; }
+            else updateStatus(`Training failed: ${result.error}`, 'error');
+        } catch { updateStatus('Model training failed', 'error'); }
+    }
+
+    async function checkModelStatus() {
+        try {
+            const r = await fetch('/model_info');
+            const info = await r.json();
+            alert(`Status: ${info.status}\nTraining data: ${info.training_data_exists ? 'Yes' : 'No'}\nModel file: ${info.model_file_exists ? 'Yes' : 'No'}`);
+        } catch { alert('Unable to check model status'); }
+    }
+
+    async function testAmenitiesOnly() {
+        const lat = document.getElementById('latitude');
+        const lng = document.getElementById('longitude');
+        if (!lat?.value || !lng?.value) { updateStatus('Select a location on the map first', 'error'); return; }
+        try {
+            updateStatus('Testing amenity calculation…', 'warning');
+            const r = await fetch('/test_amenities', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ latitude: parseFloat(lat.value), longitude: parseFloat(lng.value) })
+            });
+            const result = await r.json();
+            if (r.ok) { updateStatus('Amenities calculation successful', 'success'); if (mapInstance) mapInstance.updateAmenitiesDisplay(result.amenity_distances); }
+            else updateStatus(`Amenities test failed: ${result.error}`, 'error');
+        } catch { updateStatus('Amenities test failed', 'error'); }
+    }
+
+    window.gm_authFailure = () => updateStatus('Google Maps API authentication failed — check API key', 'error');
+</script>
 </body>
 </html>
